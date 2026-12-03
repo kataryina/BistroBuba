@@ -35,6 +35,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
+import interfaces.MozeSnizeno;
 import model.Gost;
 import model.JeloSaInsektima;
 import model.LaznoJeloSaInsektima;
@@ -193,7 +194,7 @@ public class GlavniProzor extends JFrame {
         osveziPrikaze();
     }
 
-    // ===================== IZGLED =====================
+    // IZGLED 
 
     private JTextArea napraviTekstualniPrikaz() {
 
@@ -276,7 +277,7 @@ public class GlavniProzor extends JFrame {
         return dugme;
     }
 
-    // ===================== POMOĆNE METODE =====================
+    // POMOĆNE METODE 
 
     private boolean prikaziFormu(String naslov, JPanel forma) {
         int izbor = JOptionPane.showConfirmDialog(
@@ -339,7 +340,7 @@ public class GlavniProzor extends JFrame {
         return max + 1;
     }
 
-    // ===================== MENI =====================
+    // MENI
 
     private void dodajStavkuMenija() {
 
@@ -469,7 +470,7 @@ public class GlavniProzor extends JFrame {
         osveziPrikaze();
     }
 
-    // ===================== GOSTI =====================
+    // GOSTI 
 
     private void dodajGosta() {
 
@@ -535,7 +536,7 @@ public class GlavniProzor extends JFrame {
         }
     }
 
-    // ===================== DOGAĐAJI =====================
+    // DOGAĐAJI 
 
     private void dodajDogadjaj() {
 
@@ -590,7 +591,7 @@ public class GlavniProzor extends JFrame {
         }
     }
 
-    // ===================== PORUDŽBINE =====================
+    //  PORUDŽBINE 
 
     private void napraviPorudzbinu() {
 
@@ -719,7 +720,7 @@ public class GlavniProzor extends JFrame {
         }
     }
 
-    // ===================== PRIKAZ =====================
+    // PRIKAZ 
 
     private void osveziPrikaze() {
 
@@ -741,6 +742,9 @@ public class GlavniProzor extends JFrame {
             if (stavka instanceof JeloSaInsektima) {
                 meni.append("\nVrsta insekta: ")
                     .append(((JeloSaInsektima) stavka).getVrstaInsekta());
+                meni.append("\nAkcijska cena (-10%): ")
+                .append(((JeloSaInsektima) stavka).obracunajPopust(10))
+                .append(" RSD");
             } else if (stavka instanceof LaznoJeloSaInsektima) {
                 meni.append("\nIzgled: ")
                     .append(((LaznoJeloSaInsektima) stavka).getIzgled())
@@ -821,7 +825,7 @@ public class GlavniProzor extends JFrame {
         prikazPorudzbina.setCaretPosition(0);
     }
 
-    // ===================== POZADINA =====================
+    //POZADINA 
 
     private class PozadinaPanel extends JPanel {
 
@@ -862,8 +866,7 @@ public class GlavniProzor extends JFrame {
         }
     }
 
-    // ===================== POKRETANJE =====================
-
+    // Pokretanje
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
@@ -895,7 +898,17 @@ public class GlavniProzor extends JFrame {
                 "Večera uz muziku i svetla među drvećem",
                 LocalDateTime.now().plusDays(14),
                 30, 1500));
+            
+         // ---- Demonstracija polimorfizma i interfejsa ----
+            restoran.prikaziMeni();
 
+            for (StavkaMenija s : restoran.getMeni()) {
+                if (s instanceof MozeSnizeno) {
+                    System.out.println(s.getNaziv() + " sa 10% popusta: "
+                        + ((MozeSnizeno) s).obracunajPopust(10) + " RSD");
+                }
+            }
+      
             new GlavniProzor(restoran).setVisible(true);
         });
     }
