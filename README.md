@@ -12,17 +12,6 @@ programiranja.
 - zakazuje tematske događaje
 - kreira porudžbine, računa ukupnu cenu i menja status porudžbine
 
-## Primenjeni principi OOP-a
-
-- **Enkapsulacija:** svi atributi su `private`, a setteri proveravaju ispravnost podataka
-- **Nasleđivanje:** `StavkaMenija` je roditelj klasama `ObicnoJelo`,
-  `JeloSaInsektima`, `LaznoJeloSaInsektima` i `Pice`
-- **Polimorfizam:** redefinisana metoda `prikaziDetalje()` poziva se preko
-  `ArrayList<StavkaMenija>`
-- **Apstrakcija:** apstraktna klasa `StavkaMenija` i interfejs `MozeSnizeno`
-- **Kolekcije:** `ArrayList` u klasi `Restoran` čuva stavke menija, goste,
-  događaje i porudžbine
-
 ## Struktura projekta
 
 | Paket | Sadržaj |
